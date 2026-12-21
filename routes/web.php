@@ -33,3 +33,8 @@ Route::get('/lien-ket', function () {
 
     return $html;
 })->name('links');
+
+// Trang liên hệ: thêm ở nhánh feature/trang-lien-he (Bài tập 6)
+Route::get('/lien-he', function () {
+    return 'Liên hệ: Khoa Công nghệ thông tin - Trường Cao đẳng nghề Bách khoa Hà Nội - Email: cntt@hactech.edu.vn';
+})->name('lienhe');
