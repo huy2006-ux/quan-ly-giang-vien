@@ -46,4 +46,11 @@ class ExampleTest extends TestCase
             ->assertSee('/giang-vien/GV001')
             ->assertSee('/xin-chao/Hoa');
     }
+
+    public function test_contact_page_displays_contact_information(): void
+    {
+        $this->get('/lien-he')
+            ->assertOk()
+            ->assertSeeText('Liên hệ: Khoa Công nghệ thông tin - Trường Cao đẳng nghề Bách khoa Hà Nội - Email: cntt@hactech.edu.vn');
+    }
 }
