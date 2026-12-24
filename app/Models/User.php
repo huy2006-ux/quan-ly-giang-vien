@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -18,9 +19,12 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'username',
         'name',
         'email',
         'password',
+        'vaitro_id',
+        'giangvien_id',
     ];
 
     /**
@@ -44,5 +48,17 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Mỗi tài khoản có một vai trò
+    public function vaiTro(): BelongsTo
+    {
+        return $this->belongsTo(VaiTro::class, 'vaitro_id');
+    }
+
+    // Tài khoản gắn với hồ sơ giảng viên (tài khoản admin không gắn)
+    public function giangVien(): BelongsTo
+    {
+        return $this->belongsTo(GiangVien::class, 'giangvien_id');
     }
 }

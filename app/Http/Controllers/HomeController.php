@@ -2,24 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BangCap;
+use App\Models\DonVi;
+use App\Models\GiangVien;
+
 class HomeController extends Controller
 {
-    // Hiển thị trang Tổng quan
     public function index()
     {
-        $tenKhoa = 'Khoa Công nghệ thông tin';
         $thongKe = [
-            'Tổng số giảng viên' => 16,
-            'Tổ chuyên môn' => 3,
-            'Giảng viên có bằng Thạc sĩ' => 9,
+            'Tổng số giảng viên' => GiangVien::count(),
+            'Tổ chuyên môn' => DonVi::whereNotNull('parent_id')->count(),
+            'Giảng viên có bằng sau đại học' => GiangVien::whereHas('bangCap', function ($query) {
+                $query->whereIn('ten_bang_cap', ['Thạc sĩ', 'Tiến sĩ']);
+            })->count(),
         ];
-        $chucNang = [
-            'Quản lý hồ sơ giảng viên theo tổ chuyên môn',
-            'Tìm kiếm, lọc giảng viên theo mã, đơn vị, bằng cấp',
-            'Đăng ký, đăng nhập, quên mật khẩu',
-            'Phân quyền xem thông tin theo vai trò',
-        ];
+        $theoTo = DonVi::whereNotNull('parent_id')->withCount('giangViens')->get();
+        $theoBangCap = BangCap::withCount('giangViens')->get();
 
-        return view('home', compact('tenKhoa', 'thongKe', 'chucNang'));
+        return view('home', compact('thongKe', 'theoTo', 'theoBangCap'));
     }
 }

@@ -2,10 +2,13 @@
 
 Dự án thực hành môn MH31 - Xây dựng website bằng phần mềm mã nguồn mở, xây dựng bằng Laravel 12.
 
-## Đã thực hiện ở Bài 1
+## Các trang hiện có
 
-- Tạo dự án bằng Composer, kết nối cơ sở dữ liệu MySQL quanly_giangvien
-- Các route: /gioi-thieu, /giang-vien/{ma}, /xin-chao/{ten?}, /lien-ket
+- Trang tổng quan tại `/`
+- Danh sách giảng viên mẫu tại `/danh-sach-giang-vien` và thông tin theo mã tại `/giang-vien/{ma}`
+- Trang giới thiệu tại `/gioi-thieu`
+- Lời chào tùy chọn tên tại `/xin-chao/{ten?}`
+- Các trang liên kết và liên hệ tại `/lien-ket`, `/lien-he`
 
 ## Tác giả
 

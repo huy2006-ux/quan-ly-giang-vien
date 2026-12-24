@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GiangVien;
+
 class PageController extends Controller
 {
     // Hiển thị trang giới thiệu: truyền dữ liệu bằng mảng
@@ -14,52 +16,54 @@ class PageController extends Controller
         ]);
     }
 
-    // Hiển thị danh sách giảng viên từ mảng dữ liệu mẫu
+    // Hiển thị danh sách giảng viên lấy từ cơ sở dữ liệu
     public function danhSachGiangVien()
     {
-        $giangViens = [
-            [
-                'ma_gv' => 'GV001',
-                'ho_ten' => 'Trần Minh Đức',
-                'email' => 'ductm@hactech.edu.vn',
-                'so_dien_thoai' => '0912345601',
-                'don_vi' => 'Khoa Công nghệ thông tin',
-                'bang_cap' => 'Tiến sĩ',
-            ],
-            [
-                'ma_gv' => 'GV002',
-                'ho_ten' => 'Lê Thị Thu Hà',
-                'email' => 'haltt@hactech.edu.vn',
-                'so_dien_thoai' => '0912345602',
-                'don_vi' => 'Tổ Kỹ thuật phần mềm',
-                'bang_cap' => 'Thạc sĩ',
-            ],
-            [
-                'ma_gv' => 'GV003',
-                'ho_ten' => 'Phạm Quốc Huy',
-                'email' => 'huypq@hactech.edu.vn',
-                'so_dien_thoai' => '0912345603',
-                'don_vi' => 'Tổ Kỹ thuật phần mềm',
-                'bang_cap' => 'Đại học',
-            ],
-            [
-                'ma_gv' => 'GV004',
-                'ho_ten' => 'Đỗ Thị Lan Anh',
-                'email' => 'anhdtl@hactech.edu.vn',
-                'so_dien_thoai' => '0912345604',
-                'don_vi' => 'Tổ Kỹ thuật phần cứng máy tính',
-                'bang_cap' => 'Thạc sĩ',
-            ],
-            [
-                'ma_gv' => 'GV005',
-                'ho_ten' => 'Vũ Hoàng Nam',
-                'email' => 'namvh@hactech.edu.vn',
-                'so_dien_thoai' => '0912345605',
-                'don_vi' => 'Tổ Kỹ thuật đồ họa máy tính',
-                'bang_cap' => 'Đại học',
-            ],
-        ];
+        $giangViens = GiangVien::with(['donVi.parent', 'bangCap'])
+            ->orderBy('ma_gv')
+            ->get();
 
         return view('pages.giang-vien', compact('giangViens'));
     }
+
+    public function thongTinGiangVien(string $ma)
+    {
+        $giangVien = GiangVien::where('ma_gv', $ma)->firstOrFail();
+
+        return view('pages.thong-tin', [
+            'tieuDe' => 'Thông tin giảng viên',
+            'noiDung' => "Thông tin giảng viên có mã: {$giangVien->ma_gv}",
+        ]);
+    }
+
+    public function xinChao(?string $ten = null)
+    {
+        abort_if($ten !== null && preg_match('/\A\p{L}+\z/u', $ten) !== 1, 404);
+
+        return view('pages.thong-tin', [
+            'tieuDe' => 'Xin chào',
+            'noiDung' => 'Xin chào '.($ten ?? 'thầy cô').'!',
+        ]);
+    }
+
+    public function lienKet()
+    {
+        return view('pages.thong-tin', [
+            'tieuDe' => 'Liên kết',
+            'noiDung' => 'Một số trang hữu ích',
+            'lienKet' => [
+                'Giảng viên GV001' => route('giangvien.detail', ['ma' => 'GV001']),
+                'Xin chào Hoa' => route('xin-chao', ['ten' => 'Hoa']),
+            ],
+        ]);
+    }
+
+    public function lienHe()
+    {
+        return view('pages.thong-tin', [
+            'tieuDe' => 'Liên hệ',
+            'noiDung' => 'Liên hệ: Khoa Công nghệ thông tin - Trường Cao đẳng nghề Bách khoa Hà Nội - Email: cntt@hactech.edu.vn',
+        ]);
+    }
+
 }

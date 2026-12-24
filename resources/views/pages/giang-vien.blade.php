@@ -28,12 +28,12 @@
                 <tbody>
                     @forelse ($giangViens as $giangVien)
                         <tr>
-                            <td class="fw-semibold">{{ $giangVien['ma_gv'] }}</td>
-                            <td>{{ $giangVien['ho_ten'] }}</td>
-                            <td>{{ $giangVien['email'] }}</td>
-                            <td>{{ $giangVien['so_dien_thoai'] }}</td>
-                            <td>{{ $giangVien['don_vi'] }}</td>
-                            <td>{{ $giangVien['bang_cap'] }}</td>
+                            <td class="fw-semibold">{{ $giangVien->ma_gv }}</td>
+                            <td>{{ $giangVien->ho_ten }}</td>
+                            <td>{{ $giangVien->email }}</td>
+                            <td>{{ $giangVien->so_dien_thoai }}</td>
+                            <td>{{ $giangVien->donVi?->tenDayDu() ?? 'Chưa cập nhật' }}</td>
+                            <td>{{ $giangVien->bangCap?->ten_bang_cap ?? 'Chưa cập nhật' }}</td>
                         </tr>
                     @empty
                         <tr>
