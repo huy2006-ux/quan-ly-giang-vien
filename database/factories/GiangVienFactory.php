@@ -24,7 +24,7 @@ class GiangVienFactory extends Factory
         return [
             'ma_gv' => fake()->unique()->numerify('GV###'),
             'ho_ten' => $hoTen,
-            // Ví dụ: Nguyễn Văn An -> nguyen.van.an25@hactech.edu.vn
+            // Ví dụ: Trần Xuân Huy -> tran.xuan.huy25@hactech.edu.vn
             'email' => Str::slug($hoTen, '.') . fake()->unique()->numberBetween(10, 99) . '@hactech.edu.vn',
             'so_dien_thoai' => '09' . fake()->numerify('########'),
             // Chỉ chọn các tổ chuyên môn (đơn vị có đơn vị cha)
