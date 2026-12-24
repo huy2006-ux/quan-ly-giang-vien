@@ -5,10 +5,8 @@ Dự án thực hành môn MH31 - Xây dựng website bằng phần mềm mã ng
 ## Các trang hiện có
 
 - Trang tổng quan tại `/`
-- Danh sách giảng viên mẫu tại `/danh-sach-giang-vien` và thông tin theo mã tại `/giang-vien/{ma}`
+- Quản lý giảng viên theo các route resource CRUD tại `/giang-vien`
 - Trang giới thiệu tại `/gioi-thieu`
-- Lời chào tùy chọn tên tại `/xin-chao/{ten?}`
-- Các trang liên kết và liên hệ tại `/lien-ket`, `/lien-he`
 
 ## Tác giả
 

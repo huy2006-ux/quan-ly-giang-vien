@@ -3,7 +3,7 @@
         <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">
             <i class="bi bi-house"></i> Tổng quan
         </a>
-        <a class="nav-link {{ request()->routeIs('giangvien.mau') ? 'active' : '' }}" href="{{ route('giangvien.mau') }}">
+        <a class="nav-link {{ request()->routeIs('giangvien.*') ? 'active' : '' }}" href="{{ route('giangvien.index') }}">
             <i class="bi bi-people"></i> Quản lý giảng viên
         </a>
 
